@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission BOS - Build 010P.7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <div id="scene-container">
+
+    </div>
+
+    <aside id="info-panel" data-city-state="NORMAL">
+      <header class="panel-header">
+        <p class="eyebrow">Mission BOS</p>
+        <h1>Connected Response</h1>
+        <p class="version">Build 010P.7 · Präsentationsstand</p>
+      </header>
+
+      <section class="compact-dashboard">
+        <div class="metric-card mode-card">
+          <span>Betriebsmodus</span>
+          <strong id="active-mode">NORMAL</strong>
+        </div>
+
+        <div class="metric-card">
+          <span>Missionsphase</span>
+          <strong id="mission-phase-value">Bereitschaft</strong>
+        </div>
+
+        <div class="metric-card">
+          <span>Netzstatus</span>
+          <strong id="network-status">Normal</strong>
+        </div>
+
+        <div class="metric-card">
+          <span>Netzlast</span>
+          <strong id="load-value">38%</strong>
+        </div>
+      </section>
+
+      <section class="load-section">
+        <div class="loadbar">
+          <div id="load-fill"></div>
+        </div>
+
+        <div class="progressbar">
+          <div id="mission-progress-fill"></div>
+        </div>
+      </section>
+
+      <details id="presenter-panel" class="panel-section presenter-panel demo-control-card" aria-label="Demo- und Kamerasteuerung">
+        <summary id="exploration-control-summary" class="demo-control-summary">
+          <span>Demo &amp; Kamera</span>
+          <span id="exploration-control-summary-state">Freie Erkundung</span>
+        </summary>
+
+        <div class="demo-control-content">
+          <div class="presenter-header">
+            <span class="presenter-label">Modus</span>
+            <button id="presenter-mode-button" class="presenter-mode-button" type="button" aria-pressed="false">
+              Freie Erkundung
+            </button>
+          </div>
+
+          <div class="presenter-camera-section">
+            <span class="presenter-label">Kamera</span>
+            <div id="presenter-camera-buttons" class="presenter-camera-buttons"></div>
+          </div>
+
+          <div class="presenter-hint" aria-live="polite">
+            <strong id="presenter-hint-title">Bereitschaft</strong>
+            <p id="presenter-hint-message">Presenter wird initialisiert.</p>
+          </div>
+
+          <div class="presenter-actions">
+            <button id="presenter-next-button" class="presenter-next-button" type="button" disabled>
+              Nächster Schritt
+            </button>
+            <button id="presenter-reset-button" class="presenter-reset-button" type="button">
+              Demo zurücksetzen
+            </button>
+          </div>
+
+          <p id="presenter-status" class="presenter-status">Freie Kamera</p>
+          <p class="presenter-manual-note">Kamera und Aktionen werden ausschließlich manuell ausgelöst.</p>
+        </div>
+      </details>
+
+      <section class="panel-section mission-card">
+        <div class="section-title-row">
+          <h2>Missionen</h2>
+          <span id="mission-status" class="status-pill">Bereit</span>
+        </div>
+
+        <div id="mission-registry-panel" class="mission-registry-panel" aria-label="Missionsauswahl">
+          <div id="mission-registry-list" class="mission-registry-list"></div>
+          <p id="mission-registry-status" class="mission-registry-status">Mission 001 ausgewählt</p>
+        </div>
+
+        <div class="mission-grid">
+          <div>
+            <span>Einsatz</span>
+            <strong id="mission-title">Kein aktiver Einsatz</strong>
+          </div>
+
+          <div>
+            <span>Missionstatus</span>
+            <strong id="mission-stage">Bereitschaft</strong>
+          </div>
+
+          <div>
+            <span>Fahrzeugstatus</span>
+            <strong id="fire-unit-status">In Wache</strong>
+          </div>
+
+          <div>
+            <span>Stadtstatus</span>
+            <strong id="city-status">Normalbetrieb</strong>
+          </div>
+        </div>
+
+        <p id="mission-description" class="mission-note">
+          BOS-Infrastruktur bereit. Mission kann gestartet werden.
+        </p>
+      </section>
+
+      <section class="panel-section communication-card">
+        <div class="section-title-row">
+          <h2>Kommunikation</h2>
+          <span id="dispatch-link-status" class="status-pill">Ruhig</span>
+        </div>
+
+        <div class="path-card">
+          <span>Aktueller Kommunikationspfad</span>
+          <strong id="communication-path">Leitstelle → Mobilfunk → Feuerwehr · Polizei vorbereitet</strong>
+        </div>
+
+        <div class="system-grid">
+          <div class="system-item">
+            <span>Datenfluss</span>
+            <strong id="communication-status">Stabil</strong>
+          </div>
+
+          <div class="system-item">
+            <span>Mobilfunk</span>
+            <strong id="mobile-status">Normalbetrieb</strong>
+          </div>
+
+          <div class="system-item">
+            <span>Priorisierung</span>
+            <strong id="priority-status">Inaktiv</strong>
+          </div>
+
+          <div class="system-item">
+            <span>BOS</span>
+            <strong id="priority-value">Inaktiv</strong>
+          </div>
+        </div>
+
+        <div id="communication-comparison" class="communication-comparison">
+          <div class="communication-channel civilian-channel">
+            <div class="communication-channel-header">
+              <span>Zivile Netzlast</span>
+              <strong id="civilian-channel-status">Normalbetrieb</strong>
+            </div>
+            <div class="communication-channel-track" aria-hidden="true">
+              <div id="civilian-channel-fill" class="communication-channel-fill civilian-fill normal"></div>
+            </div>
+          </div>
+
+          <div class="communication-channel bos-channel">
+            <div class="communication-channel-header">
+              <span>BOS-Verbindung</span>
+              <strong id="bos-channel-status">Bereit</strong>
+            </div>
+            <div class="communication-channel-track" aria-hidden="true">
+              <div id="bos-channel-fill" class="communication-channel-fill bos-fill standby"></div>
+            </div>
+          </div>
+
+          <div class="network-association-summary" aria-label="Dynamische Funkzellenzuordnung">
+            <div id="fire-serving-cell-row"><span>Feuerwehr – aktuelle Funkzelle</span><strong id="fire-serving-cell">Wird ermittelt</strong></div>
+            <div id="police-serving-cell-row"><span>Polizei – aktuelle Funkzelle</span><strong id="police-serving-cell">Wird ermittelt</strong></div>
+            <div id="ambulance-serving-cell-row" hidden><span>Rettungswagen – aktuelle Funkzelle</span><strong id="ambulance-serving-cell">Wird ermittelt</strong></div>
+            <div><span>Letzter Handover</span><strong id="last-handover">Noch kein Handover</strong></div>
+          </div>
+
+          <div id="cell-load-section" class="cell-load-summary" aria-label="Funkzellen-Auslastung">
+            <div class="cell-load-heading">
+              <strong>Funkzellen-Auslastung</strong>
+              <span>lokale zivile Last</span>
+            </div>
+            <div id="cell-load-rows" class="cell-load-rows"></div>
+            <div class="critical-cell-row">
+              <span>Kritische Funkzelle</span>
+              <strong id="critical-cell-value">Wird ermittelt</strong>
+            </div>
+
+            <div id="capacity-allocation-summary" class="capacity-allocation-summary" aria-label="Symbolische Kapazitätswirkung" hidden>
+              <div class="capacity-allocation-heading">
+                <strong>Kapazitätswirkung</strong>
+                <span id="capacity-allocation-state">Bereit</span>
+              </div>
+              <div id="capacity-allocation-rows" class="capacity-allocation-rows"></div>
+              <p id="capacity-allocation-note" class="capacity-allocation-note">
+                Keine BOS-Priorität aktiv.
+              </p>
+              <p id="capacity-allocation-hint" class="capacity-allocation-hint">
+                Symbolische Simulationseinheiten; keine technische Leistungskennzahl.
+              </p>
+            </div>
+          </div>
+
+          <p id="communication-comparison-note" class="communication-comparison-note">
+            BOS-Kommunikation ist vorbereitet; keine Einsatzlast aktiv.
+          </p>
+          <p id="communication-symbolic-hint" class="communication-symbolic-hint">
+            Vereinfachte symbolische Visualisierung; keine technische Leistungskennzahl.
+          </p>
+        </div>
+
+        <p id="bos-explanation" class="mode-hint">
+          Aktive Verbindung zur Feuerwehr. Polizei ist als nächste BOS-Einheit vorbereitet.
+        </p>
+      </section>
+
+      <section class="panel-section infrastructure-card">
+        <div class="system-grid">
+          <div class="system-item">
+            <span>Leitstelle</span>
+            <strong id="dispatch-status">Online</strong>
+          </div>
+
+          <div class="system-item">
+            <span>Feuerwehrwache</span>
+            <strong id="station-status">Bereit</strong>
+          </div>
+
+          <div class="system-item">
+            <span>Fahrzeuge</span>
+            <strong id="vehicle-count">0</strong>
+          </div>
+
+          <div class="system-item">
+            <span>Personen</span>
+            <strong id="pedestrian-count">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section actions">
+        <button id="mission-button" class="tertiary-button">
+          Mission starten
+        </button>
+
+        <button id="overload-button" class="secondary-button">
+          Netzlast simulieren
+        </button>
+
+        <button id="bos-button" class="primary-button">
+          BOS-Spur aktivieren
+        </button>
+      </section>
+    </aside>
+  </main>
+
+  <div id="crosshair"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="city-layout-recovery.js"></script>
+  <script src="geometry-validator.js"></script>
+  <script src="city-recovery-renderer.js"></script>
+  <script src="city-static-props-plan.js"></script>
+  <script src="static-props-validator.js"></script>
+  <script src="city-static-props-renderer.js"></script>
+  <script src="city-traffic-plan.js"></script>
+  <script src="traffic-validator.js"></script>
+  <script src="city-traffic-renderer.js"></script>
+  <script src="city-pedestrian-plan.js"></script>
+  <script src="pedestrian-validator.js"></script>
+  <script src="city-pedestrian-renderer.js"></script>
+  <script src="city-response-vehicle-plan.js"></script>
+  <script src="response-vehicle-validator.js"></script>
+  <script src="city-response-vehicle-renderer.js"></script>
+  <script src="city-incident-response-plan.js"></script>
+  <script src="incident-response-validator.js"></script>
+  <script src="city-incident-access-controller.js"></script>
+  <script src="city-mission-001-plan.js"></script>
+  <script src="mission-001-validator.js"></script>
+  <script src="city-mission-001-scene-plan.js"></script>
+  <script src="mission-001-scene-validator.js"></script>
+  <script src="city-mission-001-visuals.js"></script>
+  <script src="city-mission-001-scene-renderer.js"></script>
+  <script src="city-mission-001-controller.js"></script>
+  <script src="city-ambulance-plan.js"></script>
+  <script src="ambulance-validator.js"></script>
+  <script src="city-ambulance-renderer.js"></script>
+  <script src="city-ambulance-foundation-controller.js"></script>
+  <script src="city-mission-registry-plan.js"></script>
+  <script src="mission-registry-validator.js"></script>
+  <script src="city-mission-registry-controller.js"></script>
+  <script src="city-arena-event-plan.js"></script>
+  <script src="arena-event-validator.js"></script>
+  <script src="city-cell-load-plan.js"></script>
+  <script src="cell-load-validator.js"></script>
+  <script src="city-cell-load-controller.js"></script>
+  <script src="city-network-association-plan.js"></script>
+  <script src="city-ambulance-network-extension.js"></script>
+  <script src="city-network-radio-model.js"></script>
+  <script src="network-association-validator.js"></script>
+  <script src="city-network-association-controller.js"></script>
+  <script src="city-arena-event-renderer.js"></script>
+  <script src="city-arena-event-controller.js"></script>
+  <script src="city-mission-002-plan.js"></script>
+  <script src="mission-002-validator.js"></script>
+  <script src="city-mission-002-scene-renderer.js"></script>
+  <script src="city-mission-002-controller.js"></script>
+  <script src="city-arena-event-connectivity-renderer.js"></script>
+  <script src="city-ambulance-connectivity-renderer.js"></script>
+  <script src="city-cell-capacity-plan.js"></script>
+  <script src="cell-capacity-validator.js"></script>
+  <script src="city-cell-capacity-controller.js"></script>
+  <script src="city-telekom-communication-plan.js"></script>
+  <script src="telekom-communication-validator.js"></script>
+  <script src="city-telekom-communication-renderer.js"></script>
+  <script src="city-handover-visualization-plan.js"></script>
+  <script src="handover-visualization-validator.js"></script>
+  <script src="city-handover-visualization-renderer.js"></script>
+  <script src="city-presenter-plan.js"></script>
+  <script src="presenter-validator.js"></script>
+  <script src="city-presenter-controller.js"></script>
+  <script src="city-exploration-interface-plan.js"></script>
+  <script src="exploration-interface-validator.js"></script>
+  <script src="city-exploration-interface-controller.js"></script>
+  <script src="city-network-exploration-plan.js"></script>
+  <script src="network-exploration-validator.js"></script>
+  <script src="city-civilian-connectivity-controller.js"></script>
+  <script src="city-civilian-connectivity-renderer.js"></script>
+  <script src="city-network-inspection-controller.js"></script>
+  <script src="city-release-plan.js"></script>
+  <script src="release-validator.js"></script>
+  <script src="city-dual-mission-recovery-plan.js"></script>
+  <script src="dual-mission-recovery-validator.js"></script>
+  <script src="city-presentation-polish-plan.js"></script>
+  <script src="presentation-polish-validator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
